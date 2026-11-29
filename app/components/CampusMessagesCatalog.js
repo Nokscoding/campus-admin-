@@ -7,7 +7,8 @@ export const CAMPUS_MESSAGE_CATEGORIES=[
   "Inspection & livraison",
   "Paiement",
   "Assistance",
-  "Communauté"
+  "Communauté",
+  "Concours & parrainage"
 ];
 export const CAMPUS_MESSAGE_TEMPLATES=[
   {
@@ -352,5 +353,181 @@ export const CAMPUS_MESSAGE_TEMPLATES=[
     "title": "Reprendre contact avec un étudiant",
     "description": "Rester en lien",
     "text": "{{salutation}},\n\nComment se passe ta semaine à {{universite}} ?\n\nSi tu recherches un article d’occasion ou si tu souhaites revendre un produit dont tu n’as plus besoin, CAMPUS est là pour t’accompagner.\n\nDécouvre les annonces : https://www.campus-rdc.com"
-  }
+  },
+{
+  "id": "giveaway-launch",
+  "category": "Concours & parrainage",
+  "title": "Lancement officiel — groupes WhatsApp",
+  "description": "Annonce publique du concours",
+  "text": "CAMPUS GIVEAWAY — 4 GTA VI, 4 gagnants !\n\nTu es étudiant à Lubumbashi et tu as quelque chose à vendre ? Tente de remporter un exemplaire de Grand Theft Auto VI.\n\n1. Connecte-toi à CAMPUS ou crée ton compte gratuitement.\n2. Publie une annonce réelle et fais-la valider.\n3. Confirme ta participation et fais vérifier ton identité étudiante.\n4. Invite de nouveaux étudiants : chaque filleul éligible te rapporte une chance supplémentaire.\n\nAucun achat ni vente effective obligatoire. Réservé aux étudiants majeurs. Clôture : 22 décembre 2026 à 21h44 (Lubumbashi).\n\nParticipe ici : https://www.campus-rdc.com/concours"
+},
+{
+  "id": "giveaway-short",
+  "category": "Concours & parrainage",
+  "title": "Annonce courte — statut WhatsApp et réseaux",
+  "description": "Texte court à publier avec une affiche",
+  "text": "4 GTA VI. 4 gagnants. Et si c’était toi ?\n\nVends. Parraine. Gagne avec CAMPUS.\n\nParticipation gratuite, annonce validée et identité vérifiée. Déjà un compte ? Utilise-le !\n\n18+ · Clôture le 22 décembre 2026 à 21h44.\nhttps://www.campus-rdc.com/concours"
+},
+{
+  "id": "giveaway-existing",
+  "category": "Concours & parrainage",
+  "title": "Inviter un étudiant déjà inscrit",
+  "description": "Relance des membres existants",
+  "text": "{{salutation}},\n\nCAMPUS organise un concours avec quatre exemplaires de GTA VI à gagner ! Tu peux participer directement avec ton compte actuel. Si tu as déjà une annonce valide, elle compte également.\n\nConfirme ta participation et fais vérifier ton identité étudiante. Tu pourras ensuite inviter de nouveaux étudiants pour augmenter tes chances.\n\nhttps://www.campus-rdc.com/concours"
+},
+{
+  "id": "giveaway-welcome",
+  "category": "Concours & parrainage",
+  "title": "Participation reçue",
+  "description": "Après confirmation effective",
+  "text": "{{salutation}},\n\nTa participation au concours CAMPUS GIVEAWAY a bien été enregistrée. Pour obtenir ta première chance, il faut une annonce réelle validée et la vérification de ton identité et de ton numéro.\n\nRetrouve l’avancement de ta participation ici : https://www.campus-rdc.com/concours"
+},
+{
+  "id": "giveaway-missing-listing",
+  "category": "Concours & parrainage",
+  "title": "Rappel — annonce manquante",
+  "description": "Participant sans annonce validée",
+  "text": "{{salutation}},\n\nIl te manque encore une annonce validée pour devenir éligible au concours GTA VI. Mets en vente un article que tu possèdes réellement, avec des photos et une description fidèles.\n\nAucune vente effective n’est nécessaire pour participer.\n\nPublie ton article : https://www.campus-rdc.com/vendre"
+},
+{
+  "id": "giveaway-pending-listing",
+  "category": "Concours & parrainage",
+  "title": "Annonce en attente de validation",
+  "description": "Après réception de l'annonce",
+  "text": "{{salutation}},\n\nTon annonce « {{produit}} » est en cours de vérification. Nous te tiendrons informé de la décision. Les annonces doivent être validées avant la clôture du concours.\n\nSuis ton dossier : https://www.campus-rdc.com/concours"
+},
+{
+  "id": "giveaway-approved-listing",
+  "category": "Concours & parrainage",
+  "title": "Annonce approuvée — concours",
+  "description": "Après validation de l'annonce",
+  "text": "{{salutation}},\n\nTon annonce « {{produit}} » a été validée. Cette étape du concours GTA VI est terminée ! Vérifie que tu as également confirmé ta participation et fait vérifier ton identité étudiante.\n\nhttps://www.campus-rdc.com/concours"
+},
+{
+  "id": "giveaway-identity",
+  "category": "Concours & parrainage",
+  "title": "Demande de vérification d’identité",
+  "description": "Contact individuel avant vérification",
+  "text": "{{salutation}},\n\nPour valider ta participation au concours GTA VI, notre équipe doit confirmer que ton numéro t’appartient et que tu es un étudiant majeur distinct. Merci de nous indiquer un créneau pour un appel ou un rendez-vous. Une carte étudiante pourra être présentée si nécessaire.\n\nNe communique jamais ton mot de passe ni tes codes de connexion. Aucun document d’identité à téléverser sur le site."
+},
+{
+  "id": "giveaway-identity-reminder",
+  "category": "Concours & parrainage",
+  "title": "Relance — vérification en attente",
+  "description": "Après absence de réponse",
+  "text": "{{salutation}},\n\nNous revenons vers toi concernant la vérification de ton identité pour CAMPUS GIVEAWAY. Cette étape est nécessaire pour que tes chances soient comptabilisées. Merci de nous répondre afin d’organiser le contrôle."
+},
+{
+  "id": "giveaway-eligible",
+  "category": "Concours & parrainage",
+  "title": "Participation éligible",
+  "description": "Après contrôle des conditions dans l'ERP",
+  "text": "{{salutation}},\n\nBonne nouvelle ! Ton annonce, ton identité et ta participation ont été validées. Tu disposes désormais d’au moins une chance au tirage du concours GTA VI.\n\nPartage ton lien personnel avec de nouveaux étudiants : chaque filleul éligible t’apporte une chance supplémentaire.\n\nRetrouve tes chances : https://www.campus-rdc.com/concours"
+},
+{
+  "id": "giveaway-referral-explain",
+  "category": "Concours & parrainage",
+  "title": "Expliquer le parrainage",
+  "description": "Questions sur les chances supplémentaires",
+  "text": "{{salutation}},\n\nPour obtenir une chance supplémentaire, partage ton lien personnel depuis la page du concours. Le filleul doit créer un nouveau compte pendant la campagne, confirmer sa participation, disposer d’une annonce validée et faire vérifier son identité.\n\nLes anciens comptes, les comptes multiples et l’auto-parrainage ne donnent pas de chance supplémentaire. Consulte ton espace : https://www.campus-rdc.com/concours"
+},
+{
+  "id": "giveaway-referral-pending",
+  "category": "Concours & parrainage",
+  "title": "Filleul non encore éligible",
+  "description": "Parrainage en attente",
+  "text": "{{salutation}},\n\nTon filleul a rejoint le concours, mais il doit encore terminer les conditions d’éligibilité. La chance supplémentaire sera comptabilisée lorsqu’il aura une annonce validée et une identité vérifiée.\n\nTu peux suivre tes parrainages ici : https://www.campus-rdc.com/concours"
+},
+{
+  "id": "giveaway-referral-approved",
+  "category": "Concours & parrainage",
+  "title": "Parrainage validé",
+  "description": "Après validation effective du filleul",
+  "text": "{{salutation}},\n\nUn de tes nouveaux filleuls est désormais éligible. Une chance supplémentaire a été comptabilisée dans ton espace, sous réserve de ta propre éligibilité.\n\nVérifie ton compteur : https://www.campus-rdc.com/concours"
+},
+{
+  "id": "giveaway-review",
+  "category": "Concours & parrainage",
+  "title": "Contrôle anti-fraude",
+  "description": "Demande d’explication sans accusation",
+  "text": "{{salutation}},\n\nNotre équipe a détecté un élément qui nécessite une vérification supplémentaire concernant ta participation au concours. Précision : {{details}}\n\nMerci de nous répondre afin que nous puissions clarifier la situation. Aucune exclusion définitive n’est annoncée par ce message."
+},
+{
+  "id": "giveaway-excluded",
+  "category": "Concours & parrainage",
+  "title": "Participation exclue",
+  "description": "Après décision effective dans l’ERP",
+  "text": "{{salutation}},\n\nAprès examen, ta participation à CAMPUS GIVEAWAY a été exclue.\n\nMotif : {{details}}\n\nTu peux contacter notre équipe pour demander un réexamen de cette décision. Merci de ta compréhension."
+},
+{
+  "id": "giveaway-extension",
+  "category": "Concours & parrainage",
+  "title": "Prolongation du concours",
+  "description": "Annonce de la nouvelle durée",
+  "text": "CAMPUS GIVEAWAY se prolonge ! Tu as désormais jusqu’au 22 décembre 2026 à 21h44 (Lubumbashi) pour participer au concours des 4 GTA VI.\n\nLes participations déjà enregistrées sont conservées. Profite du temps supplémentaire pour faire valider ton annonce et inviter de nouveaux étudiants.\n\nhttps://www.campus-rdc.com/concours"
+},
+{
+  "id": "giveaway-week",
+  "category": "Concours & parrainage",
+  "title": "Dernière semaine",
+  "description": "À envoyer lorsqu’il reste sept jours",
+  "text": "Dernière semaine pour tenter de gagner l’un des quatre GTA VI avec CAMPUS !\n\nVérifie ton annonce, confirme ta participation et termine les étapes de validation. Tu peux aussi inviter de nouveaux étudiants.\n\nClôture : 22 décembre à 21h44.\nhttps://www.campus-rdc.com/concours"
+},
+{
+  "id": "giveaway-day",
+  "category": "Concours & parrainage",
+  "title": "Dernières 24 heures",
+  "description": "À envoyer dans les dernières 24 heures",
+  "text": "Dernières 24 heures pour CAMPUS GIVEAWAY !\n\nLes participations et les annonces doivent être validées dans les délais prévus au règlement. Vérifie ton espace dès maintenant : https://www.campus-rdc.com/concours\n\nFin du concours : 22 décembre à 21h44."
+},
+{
+  "id": "giveaway-closed",
+  "category": "Concours & parrainage",
+  "title": "Clôture des participations",
+  "description": "Après la clôture réelle",
+  "text": "Les inscriptions à CAMPUS GIVEAWAY sont terminées. Merci à tous les étudiants qui ont participé !\n\nNotre équipe finalise les vérifications avant le tirage. Les résultats seront communiqués après le tirage officiel."
+},
+{
+  "id": "giveaway-draw",
+  "category": "Concours & parrainage",
+  "title": "Annonce du tirage",
+  "description": "Avant le tirage confirmé",
+  "text": "Le tirage de CAMPUS GIVEAWAY est prévu le {{date}}.\n\nQuatre gagnants distincts seront sélectionnés parmi les participants éligibles. Les résultats seront communiqués après vérification. Aucun paiement ne sera demandé pour récupérer un lot."
+},
+{
+  "id": "giveaway-winner",
+  "category": "Concours & parrainage",
+  "title": "Félicitations — gagnant",
+  "description": "Uniquement après le tirage officiel",
+  "text": "{{salutation}},\n\nFélicitations ! Tu fais partie des gagnants de CAMPUS GIVEAWAY et tu remportes un exemplaire de GTA VI.\n\nMerci de nous répondre dans les sept jours suivant ce message pour confirmer ta plateforme compatible et organiser la remise selon la disponibilité du jeu. Aucun paiement ni code de connexion ne te sera demandé."
+},
+{
+  "id": "giveaway-prize-appointment",
+  "category": "Concours & parrainage",
+  "title": "Organisation de la remise du lot",
+  "description": "Après accord avec le gagnant",
+  "text": "{{salutation}},\n\nNous te confirmons le rendez-vous convenu pour la remise de ton lot CAMPUS GIVEAWAY.\n\nDate : {{date}}\nLieu : {{lieu}}\nPrécisions : {{details}}\n\nMerci de confirmer ta disponibilité."
+},
+{
+  "id": "giveaway-prize-delay",
+  "category": "Concours & parrainage",
+  "title": "Lot temporairement indisponible",
+  "description": "Informer un gagnant d’un délai",
+  "text": "{{salutation}},\n\nNous te confirmons que tu restes gagnant de CAMPUS GIVEAWAY. Ton lot est temporairement indisponible. Nous te tiendrons informé de sa disponibilité et organiserons sa remise dès que possible. Merci de ta compréhension."
+},
+{
+  "id": "giveaway-results",
+  "category": "Concours & parrainage",
+  "title": "Résultats publics",
+  "description": "Après tirage et accord des gagnants",
+  "text": "Le tirage CAMPUS GIVEAWAY est terminé ! Merci à tous les participants.\n\nRésultats officiels : {{details}}\n\nLes gagnants sont contactés individuellement. Seules les informations dont ils ont autorisé la publication sont communiquées. Continue à acheter et vendre entre étudiants sur https://www.campus-rdc.com."
+},
+{
+  "id": "giveaway-thanks",
+  "category": "Concours & parrainage",
+  "title": "Remercier les participants non gagnants",
+  "description": "Après annonce officielle des résultats",
+  "text": "{{salutation}},\n\nMerci d’avoir participé à CAMPUS GIVEAWAY ! Tu n’as pas été sélectionné lors de ce tirage, mais tes annonces restent utiles à la communauté étudiante. Continue à découvrir les bons plans et les prochaines opérations CAMPUS.\n\nhttps://www.campus-rdc.com"
+}
 ];
+
