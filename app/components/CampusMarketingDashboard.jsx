@@ -8,6 +8,7 @@ const campaigns=[
  {label:'WhatsApp',source:'whatsapp',medium:'social'},
  {label:'Jeu concours WhatsApp',source:'whatsapp_concours',medium:'social',url:'https://www.campus-rdc.com/concours?wa'},
  {label:'TikTok',source:'tiktok',medium:'social'},
+ {label:'Jeu concours TikTok',source:'tiktok_concours',medium:'social',url:'https://www.campus-rdc.com/concours?tt'},
  {label:'Instagram',source:'instagram',medium:'social'},
  {label:'Affiches / QR',source:'affiche',medium:'offline'}
 ];
@@ -59,13 +60,13 @@ export default function CampusMarketingDashboard({sb}){
   </div>
   <div className="mk-columns">
    <article className="mk-panel"><h2>Origine des visiteurs</h2><p>Provenance détectée ou source UTM des liens marketing.</p>
-    {sources.length?sources.map(row=><div className="mk-source" key={row.name}><div><strong>{row.name==='whatsapp_concours'?'Jeu concours WhatsApp':row.name||'direct'}</strong><b>{format(row.visits)} sessions</b></div><div className="mk-track"><span style={{width:Math.max(2,Number(row.visits)/maxSource*100)+'%'}}/></div></div>):<p className="mk-empty">Les premières visites seront affichées ici.</p>}
+    {sources.length?sources.map(row=><div className="mk-source" key={row.name}><div><strong>{row.name==='whatsapp_concours'?'Jeu concours WhatsApp':row.name==='tiktok_concours'?'Jeu concours TikTok':row.name||'direct'}</strong><b>{format(row.visits)} sessions</b></div><div className="mk-track"><span style={{width:Math.max(2,Number(row.visits)/maxSource*100)+'%'}}/></div></div>):<p className="mk-empty">Les premières visites seront affichées ici.</p>}
    </article>
    <article className="mk-panel"><h2>Évolution des visites</h2><p>Nombre de sessions par jour, heure locale de Lubumbashi.</p>
     {days.length?<div className="mk-chart">{days.map(d=><div className="mk-day" key={d.day} title={d.day+' : '+format(d.visits)+' sessions, '+format(d.views)+' pages'}><span>{format(d.visits)}</span><div className="mk-day-bar" style={{height:Math.max(4,Number(d.visits)/maxDay*128)+'px'}}/><small>{String(d.day).slice(5)}</small></div>)}</div>:<p className="mk-empty">Aucune visite comptabilisée sur la période.</p>}
    </article>
   </div></>}
-  <article className="mk-panel"><h2>Liens de campagne à partager</h2><p>Utilise ces liens plutôt que l'adresse nue : ils permettent de comparer TikTok, WhatsApp, le jeu concours WhatsApp, Instagram et les affiches.</p><div className="mk-links">{campaigns.map(c=><button key={c.source} type="button" onClick={()=>copyLink(c)}>{copied===c.source?'Lien copié — '+c.label:'Copier le lien '+c.label}</button>)}</div></article>
+  <article className="mk-panel"><h2>Liens de campagne à partager</h2><p>Utilise ces liens plutôt que l'adresse nue : ils permettent de comparer TikTok, WhatsApp, les jeux concours WhatsApp et TikTok, Instagram et les affiches.</p><div className="mk-links">{campaigns.map(c=><button key={c.source} type="button" onClick={()=>copyLink(c)}>{copied===c.source?'Lien copié — '+c.label:'Copier le lien '+c.label}</button>)}</div></article>
   <p className="mk-note">Les visites sont enregistrées par le navigateur lorsque la page charge et que la mesure n'est pas désactivée. Des bloqueurs, navigateurs différents ou visites automatiques peuvent modifier les chiffres : ce sont des indicateurs de performance, pas un recensement exact des personnes.</p>
  </section>;
 }
