@@ -10,7 +10,7 @@ import CampusAdminEditListing from './components/CampusAdminEditListing';
 import CampusMessagesLibrary from './components/CampusMessagesLibrary';
 import CampusEmailDeliveryStatus from './components/CampusEmailDeliveryStatus';
 import CampusStaffAccessPanel from './components/CampusStaffAccessPanel';
-const logo='/brand/campus-clair.webp';
+const logo='https://res.cloudinary.com/jrgtsxkt/image/upload/v1794856878/campus/brand/approved-ribbon-mark.png';
 const steps={assigned:['pickup_scheduled','Programmer le retrait'],pickup_scheduled:['collected','Produit récupéré'],collected:['inspecting',"Démarrer l'inspection"],inspecting:['approved',"Valider l'inspection"],approved:['delivery','Partir en livraison sur le campus']};
 const status={pending:'À modérer',published:'Publiée',draft:'Brouillon',hidden:'Masquée',deleted:'Supprimée',rejected:'Refusée',reserved:'Réservée',sold:'Vendue',requested:'Nouvelle demande',awaiting_confirmation:'Accord acheteur requis',assigned:'Agent affecté',pickup_scheduled:'Retrait programmé',collected:'Récupéré',inspecting:'Inspection',approved:'Contrôlé',delivery:'Livraison sur le campus',paid:'Cash encaissé',completed:'Livraison confirmée',cancelled:'Annulée',disputed:'Litige'};
 const roles={admin:'Administrateur',operations:'Responsable opérations',agent:'Agent agréé',finance:'Responsable caisse'};
