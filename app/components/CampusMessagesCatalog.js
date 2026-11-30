@@ -385,9 +385,37 @@ export const CAMPUS_MESSAGE_TEMPLATES=[
 {
   "id": "giveaway-missing-listing",
   "category": "Concours & parrainage",
-  "title": "Rappel — annonce manquante",
-  "description": "Participant sans annonce validée",
-  "text": "{{salutation}},\n\nIl te manque encore une annonce validée pour devenir éligible au concours GTA VI. Mets en vente un article que tu possèdes réellement, avec des photos et une description fidèles.\n\nAucune vente effective n’est nécessaire pour participer.\n\nPublie ton article : https://www.campus-rdc.com/vendre"
+  "title": "Rappel — inscrit au concours sans annonce",
+  "description": "Participant inscrit qui n’a encore soumis aucune annonce",
+  "text": "{{salutation}},\n\nTu es bien inscrit au concours CAMPUS GIVEAWAY, mais tu n’as pas encore publié d’annonce. Ton inscription seule ne suffit pas pour obtenir une chance au tirage des 4 exemplaires de GTA VI !\n\nMets en vente un article que tu possèdes réellement (vêtement, livre, téléphone, accessoire…), avec des photos et une description fidèles. La publication est gratuite et aucune vente effective n’est nécessaire. Ton annonce doit être validée et ton identité étudiante vérifiée.\n\nNe laisse pas passer ta chance : https://www.campus-rdc.com/vendre"
+},
+{
+  "id": "giveaway-incomplete-reminder",
+  "category": "Concours & parrainage",
+  "title": "Rappel — participation incomplète",
+  "description": "Participant inscrit dont une ou plusieurs conditions restent à remplir",
+  "text": "{{salutation}},\n\nMerci d’avoir rejoint le concours CAMPUS GIVEAWAY ! Ta participation est enregistrée, mais il te reste des étapes à terminer pour être éligible au tirage des 4 GTA VI.\n\nVérifie dans ton espace que ton annonce est validée et que ton identité étudiante et ton numéro sont vérifiés. Si tu as besoin d’aide, réponds à ce message.\n\nComplète ta participation ici : https://www.campus-rdc.com/concours"
+},
+{
+  "id": "giveaway-no-listing-followup",
+  "category": "Concours & parrainage",
+  "title": "Deuxième rappel — toujours aucune annonce",
+  "description": "Relance individuelle après un premier rappel resté sans suite ; aucune annonce soumise",
+  "text": "{{salutation}},\n\nPetit rappel de l’équipe CAMPUS : tu es inscrit au concours GTA VI, mais nous n’avons toujours pas reçu d’annonce de ta part.\n\nTu as un article que tu n’utilises plus ? Publie-le gratuitement sur CAMPUS et fais-le valider. Il n’est pas nécessaire de le vendre pour participer. Pense aussi à terminer la vérification de ton identité si ce n’est pas encore fait.\n\nTente ta chance avant la clôture : https://www.campus-rdc.com/vendre\n\nSi tu rencontres un problème pour publier, nous sommes là pour t’aider."
+},
+{
+  "id": "giveaway-listing-correction-reminder",
+  "category": "Concours & parrainage",
+  "title": "Rappel — annonce à corriger pour le concours",
+  "description": "Participant dont l’annonce nécessite une correction, selon la décision de modération",
+  "text": "{{salutation}},\n\nTon annonce « {{produit}} » nécessite une correction avant de pouvoir être validée pour le concours CAMPUS GIVEAWAY.\n\nVoici ce qu’il faut modifier : {{details}}\n\nMerci de corriger ton annonce depuis ton compte et de la soumettre à nouveau avant la clôture. Pense également à vérifier les autres conditions de participation.\n\nSuis ton dossier : https://www.campus-rdc.com/concours"
+},
+{
+  "id": "giveaway-targeted-reminder",
+  "category": "Concours & parrainage",
+  "title": "Rappel personnalisé — condition manquante",
+  "description": "Relance avec la condition exacte vérifiée dans l’ERP",
+  "text": "{{salutation}},\n\nTa participation au concours CAMPUS GIVEAWAY est enregistrée. Pour devenir éligible au tirage, voici ce qu’il te reste à faire :\n\n{{details}}\n\nNous t’invitons à terminer cette étape avant la clôture du concours. Si tu as besoin d’assistance, réponds à ce message.\n\nRetrouve ton espace concours : https://www.campus-rdc.com/concours"
 },
 {
   "id": "giveaway-pending-listing",
