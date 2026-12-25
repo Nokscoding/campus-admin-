@@ -1,7 +1,7 @@
 .erp-bottom-nav,.erp-menu-backdrop{display:none}
 @media(max-width:760px){
  .erp-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid #e6e0f1;background:#ffffff}
- .erp-bottom-nav button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:52px;padding:7px 2px 5px;border:0;border-radius:12px;background:transparent;color:#6a6080;font-size:11.5px;letter-spacing:-.01em;font-weight:700;line-height:1.1}
+ .erp-bottom-nav button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:52px;padding:7px 2px 5px;border:0;border-radius:12px;background:transparent;color:#6a6080;font-size:11.5px;letter-spacing:-.025em;font-weight:700;line-height:1.1}
  .erp-bottom-nav button.active{background:#f0ebff;color:#4a29d0}
  .erp-bottom-nav span{position:relative;display:grid}
  .erp-bottom-nav b{position:absolute;top:-6px;left:13px;display:grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#c9501a;color:#ffffff;font-size:11px;font-weight:800}
