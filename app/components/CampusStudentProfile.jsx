@@ -127,7 +127,7 @@ export default function CampusStudentProfile({sb,studentId,initialProfile,onBack
   const orders=ordersByListing.get(l.id)||[];
   const completed=orders.filter(o=>o.status==='completed');
   const revision=listingRevisions.find(r=>r.listing_id===l.id)||null;
-  const sold=l.status==='sold'||completed.length>0;
+  const sold=l.status==='sold'||(completed.length>0&&l.status!=='published');
   const removed=deletionLabel(l,logs,studentId,staffIds);
   const group=removed?'removed':sold?'sold':l.status==='pending'?'pending':l.status==='published'?'published':l.status==='reserved'?'ongoing':'other';
   return {...l,logs,orders,completed,sold,removed,group,revision};

@@ -355,3 +355,5 @@ a,button,summary,label,select,input{touch-action:manipulation}
 }
 @keyframes erp-toast{from{opacity:0;transform:translateY(12px)}}
 @media(prefers-reduced-motion:reduce){.notice-info{animation:none}}
+
+.order-quantity{display:inline-block;margin-left:9px;padding:2px 9px;border-radius:9px;background:#fff0dc;color:#87500f;font:800 .78em Outfit,Arial,sans-serif;white-space:nowrap}
