@@ -1,4 +1,5 @@
 'use client';
+import {safeUUID} from '../lib/listing-photos';
 import {useEffect,useState} from 'react';
 import './CampusPromoManager.css';
 import CampusPromoCropEditor,{prepareCampusPromoImage,DEFAULT_CROP} from './CampusPromoCropEditor';
@@ -41,7 +42,7 @@ export default function CampusPromoManager({sb}){
     setMessage('Préparation du recadrage au format 1536 × 1024…');
     const prepared=await prepareCampusPromoImage(file,crop);
     if(prepared.size>7*1024*1024)throw Error('Image recadrée trop lourde (7 Mo maximum).');
-    uploadedPath='promotions/'+crypto.randomUUID()+(prepared.type==='image/webp'?'.webp':'.jpg');
+    uploadedPath='promotions/'+safeUUID()+(prepared.type==='image/webp'?'.webp':'.jpg');
     const {error:uploadError}=await sb.storage.from('campus-promo-images').upload(uploadedPath,prepared,{contentType:prepared.type,cacheControl:'3600',upsert:false});
     if(uploadError)throw uploadError;
     imagePath=uploadedPath;

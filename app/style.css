@@ -284,3 +284,74 @@
  .erp-sidebar{overflow-y:auto;overscroll-behavior-y:contain}
  .erp-sidebar nav{flex:0 0 auto;overflow:visible}
 }
+
+/* Commandes : onglets, recherche, annulées à part */
+.order-toolbar{display:grid;grid-template-columns:auto minmax(220px,380px);justify-content:space-between;align-items:center;gap:14px;margin:0 0 22px}
+.order-views{display:flex;gap:6px;padding:5px;border-radius:15px;background:#eeebf6}
+.order-views button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 15px;border:0;border-radius:11px;background:transparent;color:#5b5172;font-size:14px;font-weight:750}
+.order-views button b{display:grid;place-items:center;min-width:24px;height:22px;padding:0 6px;border-radius:7px;background:#ddd7ea;color:#4b4163;font-size:12px}
+.order-views button.active{background:#ffffff;color:#3b1fae;box-shadow:0 1px 5px rgba(40,25,80,.14)}
+.order-views button.active b{background:#5935ec;color:#ffffff}
+.order-search{width:100%;min-height:48px;padding:11px 15px;border:1px solid #e0d9ed;border-radius:13px;background:#ffffff;color:#2e2443;font-size:14px}
+.order-group{margin-bottom:28px}
+.order-group>h2{display:flex;align-items:center;gap:9px;margin:0 0 13px;font-size:18px;letter-spacing:-.02em}
+.order-group>h2 b{display:grid;place-items:center;min-width:26px;height:24px;padding:0 7px;border-radius:8px;background:#ece6fb;color:#4b2cae;font:800 13px 'DM Sans',Arial,sans-serif}
+.cancelled-orders{list-style:none;margin:0;padding:2px 20px;border:1px solid var(--line);border-radius:18px;background:#ffffff}
+.cancelled-orders li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #efebf5}
+.cancelled-orders li:first-child{border-top:0}
+.cancelled-orders li>div{display:grid;gap:4px;min-width:0}
+.cancelled-orders li>div:last-child{flex:none;text-align:right}
+.cancelled-orders strong{font-size:14px;overflow-wrap:anywhere}
+.cancelled-orders span,.cancelled-orders b{font-size:13px;color:#6f6681;font-weight:500}
+
+/* ERP sur téléphone : barre haute fixe, navigation en bas, champs sans zoom automatique */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,summary,label,select,input{touch-action:manipulation}
+@media(max-width:760px){
+ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea,select,
+ .campus-admin-edit-form input:not([type="checkbox"]):not([type="file"]),.campus-admin-edit-form textarea,.campus-admin-edit-form select,
+ .campus-moderation-panel textarea,.campus-review-decision textarea,.campus-listing-filter-grid input,.campus-listing-filter-grid select{font-size:16px!important}
+ .erp-mobile-brand{position:sticky;top:0;z-index:60;min-height:58px;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px}
+ .erp-main{padding:18px 14px calc(104px + env(safe-area-inset-bottom,0px))}
+ .erp-notification-bar{position:fixed;top:env(safe-area-inset-top,0px);right:14px;z-index:61;min-height:58px;margin:0;gap:9px}
+ .erp-notification-bar .campus-push-control{display:none!important}
+ .erp-notification-bar .campus-theme-toggle{width:42px;height:42px;flex-basis:42px;order:-1;border-radius:12px}
+ .erp-notification-trigger{width:42px;height:42px}
+ .erp-notification-popover{top:calc(66px + env(safe-area-inset-top,0px));left:12px;right:12px;max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px)}
+ .erp-notification-popover-item p,.erp-notification-popover-item strong{font-size:14px}
+ .erp-notification-popover-item button,.erp-notification-popover-foot button{min-height:40px;font-size:13px}
+ .notice-info{position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:2300;align-items:center;margin:0;padding:12px 8px 12px 15px;font-size:14px;box-shadow:0 12px 36px rgba(30,16,70,.24);animation:erp-toast .25s ease-out}
+ .notice-info button{flex:none;width:42px;height:42px}
+ .content-header{flex-direction:row;align-items:center;gap:12px;margin-bottom:16px}
+ .content-header h1{font-size:25px;margin:0}
+ .content-header p{display:none}
+ .content-header .refresh-button{flex:none;width:46px;min-height:46px;padding:0}.refresh-button span{display:none}
+ .button,.soft-button{min-height:48px;font-size:15px}
+ .stats-grid{gap:10px;margin-bottom:18px}.stat-card{padding:15px}.stat-icon{width:38px;height:38px;margin-bottom:12px}.stat-card>span{font-size:13px}
+ .panel{padding:17px}
+ .order-toolbar{grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:18px}
+ .order-views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:4px}
+ .order-views button{flex-direction:column;gap:5px;min-height:60px;padding:7px 2px;font-size:13px}
+ .order-group>h2{font-size:17px}
+ .order-card{padding:16px}
+ .order-card h3{font-size:19px;margin-bottom:12px;overflow-wrap:anywhere}
+ .order-kicker{font-size:12px;letter-spacing:.02em}
+ .status-tag{font-size:12px}
+ .order-card-header{flex-direction:column-reverse;gap:9px}
+ .order-facts{padding:12px}.order-facts small{font-size:12px;line-height:1.3}.order-facts strong{font-size:14px}
+ .order-contacts{font-size:14px;gap:9px;overflow-wrap:anywhere}
+ .order-action label,.inline-form label{font-size:14px}
+ .order-action>.button,.order-action>.soft-button,.inline-form>.button,.order-action .action-row>*{width:100%}
+ .campus-delivery-scope,.tiny,.positive,.subtle-note{font-size:13px}
+ .cancelled-orders{padding:2px 15px}
+ .listing-cover{height:200px}
+ .campus-moderation-btn{min-height:46px;font-size:13px}
+ .campus-moderation-panel label,.campus-moderation-heading small,.campus-moderation-footnote,.campus-correction-followup small,.campus-admin-edit-entry>span,.campus-revision-versions small{font-size:12.5px}
+ .campus-admin-edit-entry-button,.campus-category-approve-button{min-height:48px;font-size:14px}
+ .campus-listing-filter-grid label{font-size:13px}
+ .campus-erp-seller-toggle,.campus-erp-seller-access-button{min-height:42px;font-size:13px}
+ .campus-erp-seller-identity small,.campus-erp-seller-identity span,.campus-erp-seller-details dl>div{font-size:13px}
+ .campus-erp-seller-identity strong,.campus-seller-name-link{font-size:15px}
+}
+@keyframes erp-toast{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){.notice-info{animation:none}}

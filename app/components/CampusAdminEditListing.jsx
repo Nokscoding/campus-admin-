@@ -1,5 +1,6 @@
 'use client';
-import {useEffect,useMemo,useState} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
+import {preparePhoto,uploadListingPhotos} from '../lib/listing-photos';
 import './CampusAdminEditListing.css';
 
 const EDITABLE_STATUSES=new Set(['draft','pending','published','rejected','hidden']);
@@ -26,6 +27,8 @@ export default function CampusAdminEditListing({sb,listing,categories=[],onClose
  const [error,setError]=useState('');
  const [pendingRevision,setPendingRevision]=useState(false);
  const [feedback,setFeedback]=useState('');
+ const [preparing,setPreparing]=useState(false);
+ const uploaded=useRef(new Map());
  const normalizedCategories=useMemo(()=>{
   const all=categories.map(c=>c?.name).filter(Boolean);
   if(current?.category&&!all.includes(current.category))all.unshift(current.category);
@@ -76,17 +79,19 @@ export default function CampusAdminEditListing({sb,listing,categories=[],onClose
 
  const photoCount=images.length+newFiles.length;
  const contactDetected=CONTACT_REGEX.test(description);
- const invalid=loading||busy||pendingRevision||!EDITABLE_STATUSES.has(current?.status)||Boolean(error);
- const addPhotos=e=>{
-  const next=Array.from(e.target.files||[]);
-  e.target.value='';
-  if(!next.length)return;
-  if(photoCount+next.length>5){setFeedback('Maximum 5 photos par annonce. Retire des photos avant d’en ajouter.');return}
-  if(next.some(file=>!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024)){
-   setFeedback('Photos JPG, PNG ou WebP de 5 Mo maximum.');return
-  }
-  setNewFiles(previous=>[...previous,...next]);
-  setFeedback('');
+ const invalid=loading||busy||preparing||pendingRevision||!EDITABLE_STATUSES.has(current?.status)||Boolean(error);
+ const addPhotos=async e=>{
+  const input=e.currentTarget,next=Array.from(input.files||[]);
+  if(!next.length||preparing)return;
+  setPreparing(true);setFeedback('Préparation des photos…');
+  const problems=[];let room=5-photoCount;
+  try{
+   for(const file of next){
+    if(room<=0){problems.push('Maximum 5 photos par annonce.');break}
+    try{const ready=await preparePhoto(file);setNewFiles(previous=>[...previous,ready]);room--}
+    catch(reason){problems.push((file.name||'Photo')+' : '+reason.message+'.')}
+   }
+  }finally{try{input.value=''}catch{}setPreparing(false);setFeedback(problems.join(' '))}
  };
  const movePhoto=(index,direction)=>{
   setImages(existing=>{
@@ -113,17 +118,7 @@ export default function CampusAdminEditListing({sb,listing,categories=[],onClose
    if(newFiles.length){
     const {data:{user},error:authError}=await sb.auth.getUser();
     if(authError||!user)throw Error('Ta session a expiré. Reconnecte-toi à l’ERP.');
-    for(let i=0;i<newFiles.length;i++){
-     const file=newFiles[i];
-     const extension=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp'})[file.type];
-     const path=user.id+'/'+current.id+'/'+crypto.randomUUID()+'.'+extension;
-     setFeedback('Envoi de la photo '+(i+1)+' sur '+newFiles.length+'…');
-     const {error:uploadError}=await sb.storage.from('campus-listing-photos').upload(path,file,{contentType:file.type,upsert:false});
-     if(uploadError)throw Error('La photo n’a pas pu être envoyée : '+uploadError.message);
-     const {data}=sb.storage.from('campus-listing-photos').getPublicUrl(path);
-     if(!data?.publicUrl)throw Error('Impossible de récupérer le lien de la photo.');
-     finalPhotos.push(data.publicUrl);
-    }
+    finalPhotos.push(...await uploadListingPhotos(sb,{userId:user.id,listingId:current.id,files:newFiles,done:uploaded.current,onProgress:(n,total)=>setFeedback('Envoi de la photo '+n+' sur '+total+'…')}));
    }
    setFeedback('Enregistrement des modifications et notification au vendeur…');
    const {error:saveError}=await sb.rpc('campus_admin_edit_listing',{
@@ -198,7 +193,7 @@ export default function CampusAdminEditListing({sb,listing,categories=[],onClose
         <div className="campus-admin-edit-photo-controls"><button type="button" disabled={busy} onClick={()=>setNewFiles(curr=>curr.filter((_,j)=>j!==i))}>Retirer</button></div>
        </div>)}
       </div>
-      {photoCount<5&&<label className="campus-admin-edit-upload">Ajouter des photos (JPG, PNG, WebP · 5 Mo max)<input type="file" accept="image/png,image/jpeg,image/webp" multiple onChange={addPhotos} disabled={busy}/></label>}
+      {photoCount<5&&<label className="campus-admin-edit-upload">{preparing?'Préparation des photos…':'Ajouter des photos'}<input type="file" accept="image/*" multiple onChange={addPhotos} disabled={busy||preparing}/></label>}
      </div>
      <label>Message au vendeur <span className="campus-admin-edit-optional">(facultatif)</span>
       <textarea maxLength={500} rows={3} placeholder="Ex. Nous avons retiré le numéro personnel de la description. Les transactions passent exclusivement par CAMPUS." value={note} onChange={e=>setNote(e.target.value)} disabled={busy}/>
