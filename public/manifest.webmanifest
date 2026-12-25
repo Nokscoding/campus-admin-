@@ -4,7 +4,7 @@
   "start_url": "/?tab=orders",
   "display": "standalone",
   "background_color": "#f7f5ff",
-  "theme_color": "#101014",
+  "theme_color": "#0e0b16",
   "icons": [
     {
       "src": "/brand/campus-clair-192.png",

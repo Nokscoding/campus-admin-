@@ -39,7 +39,7 @@
 .support-threads .unread strong{font-weight:850}.support-threads .unread em{color:#2c2145;font-weight:650}
 .support-threads button>span:last-child{flex:none;display:grid;justify-items:end;gap:6px}
 .support-threads small{font-size:12px;color:#756b88}
-.support-threads b{display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#c9501a;color:#ffffff;font-size:12px}
+.support-threads b{display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#c2410c;color:#ffffff;font-size:12px}
 .support-thread{display:flex;flex-direction:column;min-height:0;min-width:0;background:#ffffff}
 .support-thread-head{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #ebe6f4}
 .support-back{display:none}
