@@ -22,7 +22,7 @@
 .erp-notification-bell{position:relative}
 .erp-notification-trigger{position:relative;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;border:1px solid #e6def7;background:#f4efff;color:#5935ec;cursor:pointer}
 .erp-notification-trigger:hover,.erp-notification-trigger:focus-visible{background:#e8ddff;outline:2px solid #cabaf9}
-.erp-notification-count{position:absolute;top:-5px;right:-5px;border-radius:11px;background:#f18c36;color:white;font-size:10px;font-weight:900;min-width:19px;height:19px;padding:0 3px;display:grid;place-items:center}
+.erp-notification-count{position:absolute;top:-5px;right:-5px;border-radius:11px;background:#c2410c;color:white;font-size:10px;font-weight:900;min-width:19px;height:19px;padding:0 3px;display:grid;place-items:center}
 .erp-notification-popover{position:absolute;right:0;top:calc(100% + 11px);z-index:180;width:min(370px,calc(100vw - 30px));background:#fff;border-radius:18px;border:1px solid #e7dff4;box-shadow:0 16px 55px #190c492c;overflow:hidden;max-height:70vh;display:flex;flex-direction:column;color:#251743}
 .erp-notification-popover-head{display:flex;justify-content:space-between;padding:17px 17px 12px;gap:15px;border-bottom:1px solid #efeaf8}
 .erp-notification-popover-head strong{display:block;font:850 19px Outfit,Arial,sans-serif}
@@ -355,3 +355,4 @@ a,button,summary,label,select,input{touch-action:manipulation}
 }
 @keyframes erp-toast{from{opacity:0;transform:translateY(12px)}}
 @media(prefers-reduced-motion:reduce){.notice-info{animation:none}}
+.soft-button.danger-action{color:#b42335;border-color:#d99aa3}
